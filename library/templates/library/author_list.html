@@ -1,0 +1,49 @@
+{% extends 'library/base.html' %}
+{% block title %}Authors · The Stacks{% endblock %}
+{% block nav_authors %}active{% endblock %}
+{% block content %}
+<div class="head">
+    <div>
+        <h1>Authors</h1>
+        <p class="sub"><b>{{ authors|length }}</b> author{{ authors|length|pluralize }} on the shelves</p>
+    </div>
+    <a href="{% url 'author_add' %}" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add author
+    </a>
+</div>
+
+<div class="card">
+    {% if authors %}
+    <div class="table-scroll">
+        <table>
+            <thead><tr><th>Name</th><th>Email</th><th>Country</th><th>Books</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for author in authors %}
+                <tr>
+                    <td class="t-primary">{{ author.name }}</td>
+                    <td class="mono">{{ author.email }}</td>
+                    <td>{{ author.country }}</td>
+                    <td><span class="pill">{{ author.book_count }}</span></td>
+                    <td class="row-actions">
+                        <a class="view" href="{% url 'author_detail' author.pk %}">View</a>
+                        <a class="edit" href="{% url 'author_update' author.pk %}">Edit</a>
+                        <form method="post" action="{% url 'author_delete' author.pk %}" style="display:inline;" onsubmit="return confirm('Delete {{ author.name|escapejs }} and all their books?');">
+                            {% csrf_token %}
+                            <button type="submit" class="del">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        <p>No authors yet. Add an author before adding their books.</p>
+        <a href="{% url 'author_add' %}" class="btn btn-primary">Add author</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

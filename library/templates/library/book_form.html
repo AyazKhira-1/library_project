@@ -1,0 +1,80 @@
+{% extends 'library/base.html' %}
+{% block title %}{% if mode == 'edit' %}Edit book{% else %}Add book{% endif %} · The Stacks{% endblock %}
+{% block nav_books %}active{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+{% block content %}
+<a href="{% if mode == 'edit' %}{% url 'book_detail' book.pk %}{% else %}{% url 'book_list' %}{% endif %}" class="crumb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    {% if mode == 'edit' %}Back to book{% else %}All books{% endif %}
+</a>
+
+<div class="head">
+    <div>
+        <h1>{% if mode == 'edit' %}Edit book{% else %}Add a book{% endif %}</h1>
+        <p class="sub">{% if mode == 'edit' %}Updating <b>{{ book.title }}</b>.{% else %}Enter the book's details below.{% endif %}</p>
+    </div>
+</div>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    <div class="card" style="padding:32px;">
+        {% if form.non_field_errors %}
+        <div class="form-errors"><ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+        {% endif %}
+
+        <div class="grid2">
+            <div class="field full{% if form.title.errors %} has-error{% endif %}">
+                <label for="{{ form.title.id_for_label }}">Title{% if form.title.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.title }}
+                {% if form.title.errors %}<div class="errors">{{ form.title.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field{% if form.author.errors %} has-error{% endif %}">
+                <label for="{{ form.author.id_for_label }}">Author{% if form.author.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.author }}
+                {% if form.author.errors %}<div class="errors">{{ form.author.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field{% if form.genre.errors %} has-error{% endif %}">
+                <label for="{{ form.genre.id_for_label }}">Genre{% if form.genre.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.genre }}
+                {% if form.genre.errors %}<div class="errors">{{ form.genre.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field{% if form.isbn.errors %} has-error{% endif %}">
+                <label for="{{ form.isbn.id_for_label }}">ISBN{% if form.isbn.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.isbn }}
+                {% if form.isbn.help_text %}<div class="help">{{ form.isbn.help_text }}</div>{% endif %}
+                {% if form.isbn.errors %}<div class="errors">{{ form.isbn.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field{% if form.published_year.errors %} has-error{% endif %}">
+                <label for="{{ form.published_year.id_for_label }}">Published year{% if form.published_year.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.published_year }}
+                {% if form.published_year.errors %}<div class="errors">{{ form.published_year.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field{% if form.price.errors %} has-error{% endif %}">
+                <label for="{{ form.price.id_for_label }}">Price ($){% if form.price.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.price }}
+                {% if form.price.errors %}<div class="errors">{{ form.price.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field full">
+                <div class="check-row">
+                    {{ form.in_stock }}
+                    <label for="{{ form.in_stock.id_for_label }}" style="margin-bottom:0;">Currently in stock</label>
+                </div>
+                {% if form.in_stock.errors %}<div class="errors">{{ form.in_stock.errors }}</div>{% endif %}
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" class="btn btn-primary">
+                {% if mode == 'edit' %}Save changes{% else %}Add book{% endif %}
+            </button>
+            <a href="{% if mode == 'edit' %}{% url 'book_detail' book.pk %}{% else %}{% url 'book_list' %}{% endif %}" class="btn btn-ghost">Cancel</a>
+        </div>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ author.name }} · The Stacks{% endblock %}
+{% block nav_authors %}active{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+{% block content %}
+<a href="{% url 'author_list' %}" class="crumb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    All authors
+</a>
+
+<div class="card" style="margin-bottom:24px;">
+    <div style="padding:30px 32px 26px;">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+            <div>
+                <h1 style="font-family:'Fraunces',serif; font-size:28px; font-weight:700; margin:0;">{{ author.name }}</h1>
+                <p style="margin:8px 0 0; color:var(--muted); font-size:14px;">{{ author.country }} · <span class="mono">{{ author.email }}</span></p>
+            </div>
+            <span class="pill genre">{{ author.book_count }} book{{ author.book_count|pluralize }}</span>
+        </div>
+        {% if author.bio %}
+        <p style="margin:18px 0 0; font-size:15px; line-height:1.7; color:#3f382f;">{{ author.bio }}</p>
+        {% endif %}
+    </div>
+    <div style="display:flex; gap:12px; padding:20px 32px; border-top:1px solid var(--line); flex-wrap:wrap;">
+        <a href="{% url 'author_update' author.pk %}" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit
+        </a>
+        <a href="{% url 'book_add' %}" class="btn btn-ghost">Add a book</a>
+        <form method="post" action="{% url 'author_delete' author.pk %}" style="margin-left:auto;" onsubmit="return confirm('Delete {{ author.name|escapejs }} and all their books? This cannot be undone.');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Delete
+            </button>
+        </form>
+    </div>
+</div>
+
+<h2 style="font-family:'Fraunces',serif; font-size:19px; font-weight:600; margin:0 0 14px;">Books by {{ author.name }}</h2>
+<div class="card">
+    {% if books %}
+    <div class="table-scroll">
+        <table>
+            <thead><tr><th>Title</th><th>Genre</th><th>Year</th><th>Price</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td class="t-primary">{{ book.title }}</td>
+                    <td><span class="pill genre">{{ book.get_genre_display }}</span></td>
+                    <td>{{ book.published_year }}</td>
+                    <td>${{ book.price }}</td>
+                    <td class="row-actions">
+                        <a class="view" href="{% url 'book_detail' book.pk %}">View</a>
+                        <a class="edit" href="{% url 'book_update' book.pk %}">Edit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty" style="padding:40px 24px;">
+        <p style="margin-bottom:16px;">No books by this author yet.</p>
+        <a href="{% url 'book_add' %}" class="btn btn-primary">Add their first book</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

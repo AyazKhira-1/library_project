@@ -1,0 +1,59 @@
+{% extends 'library/base.html' %}
+{% block title %}Books · The Stacks{% endblock %}
+{% block nav_books %}active{% endblock %}
+{% block content %}
+<div class="head">
+    <div>
+        <h1>Books</h1>
+        <p class="sub"><b>{{ books|length }}</b> book{{ books|length|pluralize }} in the collection</p>
+    </div>
+    <a href="{% url 'book_add' %}" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        Add book
+    </a>
+</div>
+
+<div class="card">
+    {% if books %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody>
+                {% for book in books %}
+                <tr>
+                    <td>
+                        <div class="t-primary">{{ book.title }}</div>
+                        <div class="mono">{{ book.isbn }}</div>
+                    </td>
+                    <td><a href="{% url 'author_detail' book.author.pk %}" style="color:var(--spine-dark); text-decoration:none; font-weight:600;">{{ book.author.name }}</a></td>
+                    <td><span class="pill genre">{{ book.get_genre_display }}</span></td>
+                    <td>{{ book.published_year }}</td>
+                    <td>${{ book.price }}</td>
+                    <td>
+                        {% if book.in_stock %}<span class="stock yes"><span class="d"></span>In stock</span>
+                        {% else %}<span class="stock no"><span class="d"></span>Out</span>{% endif %}
+                    </td>
+                    <td class="row-actions">
+                        <a class="view" href="{% url 'book_detail' book.pk %}">View</a>
+                        <a class="edit" href="{% url 'book_update' book.pk %}">Edit</a>
+                        <form method="post" action="{% url 'book_delete' book.pk %}" style="display:inline;" onsubmit="return confirm('Delete “{{ book.title|escapejs }}”?');">
+                            {% csrf_token %}
+                            <button type="submit" class="del">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        <p>No books yet. Add your first one to fill the shelves.</p>
+        <a href="{% url 'book_add' %}" class="btn btn-primary">Add book</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

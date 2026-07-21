@@ -1,0 +1,30 @@
+{% extends 'library/base.html' %}
+{% block title %}The Stacks · Library{% endblock %}
+{% block content %}
+<div class="head">
+    <div>
+        <h1>The Stacks</h1>
+        <p class="sub">A small library manager — authors and their books.</p>
+    </div>
+</div>
+
+<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px;">
+    <div class="card" style="padding:22px 24px;">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600;">Books</div>
+        <div style="font-family:'Fraunces',serif; font-size:34px; font-weight:700; margin-top:4px;">{{ book_count }}</div>
+    </div>
+    <div class="card" style="padding:22px 24px;">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600;">Authors</div>
+        <div style="font-family:'Fraunces',serif; font-size:34px; font-weight:700; margin-top:4px;">{{ author_count }}</div>
+    </div>
+    <div class="card" style="padding:22px 24px;">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600;">In stock</div>
+        <div style="font-family:'Fraunces',serif; font-size:34px; font-weight:700; margin-top:4px; color:var(--green);">{{ in_stock_count }}</div>
+    </div>
+</div>
+
+<div style="display:flex; gap:12px;">
+    <a href="{% url 'book_list' %}" class="btn btn-primary">Browse books</a>
+    <a href="{% url 'author_list' %}" class="btn btn-ghost">View authors</a>
+</div>
+{% endblock %}

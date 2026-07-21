@@ -1,0 +1,53 @@
+{% extends 'library/base.html' %}
+{% block title %}{{ book.title }} · The Stacks{% endblock %}
+{% block nav_books %}active{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+{% block content %}
+<a href="{% url 'book_list' %}" class="crumb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    All books
+</a>
+
+<div class="card">
+    <div style="padding:32px 32px 28px; background:linear-gradient(135deg,#a5341f 0%,#c0472f 60%,#cf6a4d 100%); color:#fff;">
+        <span class="pill genre" style="background:rgba(255,255,255,.2); color:#fff;">{{ book.get_genre_display }}</span>
+        <h1 style="font-family:'Fraunces',serif; font-size:30px; font-weight:700; margin:14px 0 0; line-height:1.2;">{{ book.title }}</h1>
+        <p style="margin:10px 0 0; font-size:14px; color:rgba(255,255,255,.9);">by <a href="{% url 'author_detail' book.author.pk %}" style="color:#fff; font-weight:600;">{{ book.author.name }}</a></p>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line);">
+        <div style="padding:18px 20px; text-align:center; border-right:1px solid var(--line);">
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; margin-bottom:5px;">Year</div>
+            <div style="font-family:'Fraunces',serif; font-size:19px; font-weight:600;">{{ book.published_year }}</div>
+        </div>
+        <div style="padding:18px 20px; text-align:center; border-right:1px solid var(--line);">
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; margin-bottom:5px;">Price</div>
+            <div style="font-family:'Fraunces',serif; font-size:19px; font-weight:600;">${{ book.price }}</div>
+        </div>
+        <div style="padding:18px 20px; text-align:center; border-right:1px solid var(--line);">
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; margin-bottom:5px;">Stock</div>
+            <div style="margin-top:3px;">
+                {% if book.in_stock %}<span class="stock yes"><span class="d"></span>In stock</span>
+                {% else %}<span class="stock no"><span class="d"></span>Out</span>{% endif %}
+            </div>
+        </div>
+        <div style="padding:18px 20px; text-align:center;">
+            <div style="font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; margin-bottom:5px;">ISBN</div>
+            <div class="mono" style="font-size:13px; margin-top:5px;">{{ book.isbn }}</div>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:12px; padding:24px 32px; flex-wrap:wrap;">
+        <a href="{% url 'book_update' book.pk %}" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Edit
+        </a>
+        <a href="{% url 'author_detail' book.author.pk %}" class="btn btn-ghost">View author</a>
+        <form method="post" action="{% url 'book_delete' book.pk %}" style="margin-left:auto;" onsubmit="return confirm('Delete this book? This cannot be undone.');">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>Delete
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

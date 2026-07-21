@@ -1,0 +1,57 @@
+{% extends 'library/base.html' %}
+{% block title %}{% if mode == 'edit' %}Edit author{% else %}Add author{% endif %} · The Stacks{% endblock %}
+{% block nav_authors %}active{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+{% block content %}
+<a href="{% if mode == 'edit' %}{% url 'author_detail' author.pk %}{% else %}{% url 'author_list' %}{% endif %}" class="crumb">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    {% if mode == 'edit' %}Back to author{% else %}All authors{% endif %}
+</a>
+
+<div class="head">
+    <div>
+        <h1>{% if mode == 'edit' %}Edit author{% else %}Add an author{% endif %}</h1>
+        <p class="sub">{% if mode == 'edit' %}Updating <b>{{ author.name }}</b>.{% else %}Add a writer to the catalog.{% endif %}</p>
+    </div>
+</div>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    <div class="card" style="padding:32px;">
+        {% if form.non_field_errors %}
+        <div class="form-errors"><ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+        {% endif %}
+
+        <div class="grid2">
+            <div class="field{% if form.name.errors %} has-error{% endif %}">
+                <label for="{{ form.name.id_for_label }}">Name{% if form.name.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.name }}
+                {% if form.name.errors %}<div class="errors">{{ form.name.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field{% if form.country.errors %} has-error{% endif %}">
+                <label for="{{ form.country.id_for_label }}">Country{% if form.country.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.country }}
+                {% if form.country.errors %}<div class="errors">{{ form.country.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field full{% if form.email.errors %} has-error{% endif %}">
+                <label for="{{ form.email.id_for_label }}">Email{% if form.email.field.required %}<span class="req">*</span>{% endif %}</label>
+                {{ form.email }}
+                {% if form.email.errors %}<div class="errors">{{ form.email.errors }}</div>{% endif %}
+            </div>
+
+            <div class="field full{% if form.bio.errors %} has-error{% endif %}">
+                <label for="{{ form.bio.id_for_label }}">Bio</label>
+                {{ form.bio }}
+                {% if form.bio.errors %}<div class="errors">{{ form.bio.errors }}</div>{% endif %}
+            </div>
+        </div>
+
+        <div class="form-footer">
+            <button type="submit" class="btn btn-primary">{% if mode == 'edit' %}Save changes{% else %}Add author{% endif %}</button>
+            <a href="{% if mode == 'edit' %}{% url 'author_detail' author.pk %}{% else %}{% url 'author_list' %}{% endif %}" class="btn btn-ghost">Cancel</a>
+        </div>
+    </div>
+</form>
+{% endblock %}

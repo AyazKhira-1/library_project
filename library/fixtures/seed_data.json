@@ -1,0 +1,244 @@
+[
+  {
+    "model": "library.author",
+    "pk": 1,
+    "fields": {
+      "name": "Ursula K. Le Guin",
+      "email": "leguin@example.com",
+      "country": "United States",
+      "bio": "American author known for works of speculative fiction, including science fiction and fantasy."
+    }
+  },
+  {
+    "model": "library.author",
+    "pk": 2,
+    "fields": {
+      "name": "Chinua Achebe",
+      "email": "achebe@example.com",
+      "country": "Nigeria",
+      "bio": "Nigerian novelist and critic, regarded as a central figure of modern African literature."
+    }
+  },
+  {
+    "model": "library.author",
+    "pk": 3,
+    "fields": {
+      "name": "Haruki Murakami",
+      "email": "murakami@example.com",
+      "country": "Japan",
+      "bio": "Japanese writer whose works blend the surreal with the everyday."
+    }
+  },
+  {
+    "model": "library.author",
+    "pk": 4,
+    "fields": {
+      "name": "Octavia E. Butler",
+      "email": "butler@example.com",
+      "country": "United States",
+      "bio": "Pioneering author of science fiction exploring themes of race, power, and survival."
+    }
+  },
+  {
+    "model": "library.author",
+    "pk": 5,
+    "fields": {
+      "name": "Gabriel García Márquez",
+      "email": "marquez@example.com",
+      "country": "Colombia",
+      "bio": "Colombian novelist, a leading figure of magical realism and Nobel laureate."
+    }
+  },
+  {
+    "model": "library.author",
+    "pk": 6,
+    "fields": {
+      "name": "Zadie Smith",
+      "email": "smith@example.com",
+      "country": "United Kingdom",
+      "bio": "British novelist known for sharp, contemporary explorations of identity and community."
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 1,
+    "fields": {
+      "title": "The Left Hand of Darkness",
+      "isbn": "9780441478125",
+      "author": 1,
+      "genre": "scifi",
+      "published_year": 1969,
+      "price": "14.99",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 2,
+    "fields": {
+      "title": "A Wizard of Earthsea",
+      "isbn": "9780553383041",
+      "author": 1,
+      "genre": "fantasy",
+      "published_year": 1968,
+      "price": "12.50",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 3,
+    "fields": {
+      "title": "The Dispossessed",
+      "isbn": "9780061054884",
+      "author": 1,
+      "genre": "scifi",
+      "published_year": 1974,
+      "price": "15.99",
+      "in_stock": false
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 4,
+    "fields": {
+      "title": "Things Fall Apart",
+      "isbn": "9780385474542",
+      "author": 2,
+      "genre": "fiction",
+      "published_year": 1958,
+      "price": "13.00",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 5,
+    "fields": {
+      "title": "No Longer at Ease",
+      "isbn": "9780385474559",
+      "author": 2,
+      "genre": "fiction",
+      "published_year": 1960,
+      "price": "12.00",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 6,
+    "fields": {
+      "title": "Kafka on the Shore",
+      "isbn": "9781400079278",
+      "author": 3,
+      "genre": "fiction",
+      "published_year": 2002,
+      "price": "16.95",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 7,
+    "fields": {
+      "title": "Norwegian Wood",
+      "isbn": "9780375704024",
+      "author": 3,
+      "genre": "fiction",
+      "published_year": 1987,
+      "price": "15.00",
+      "in_stock": false
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 8,
+    "fields": {
+      "title": "1Q84",
+      "isbn": "9780307593313",
+      "author": 3,
+      "genre": "fiction",
+      "published_year": 2009,
+      "price": "18.99",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 9,
+    "fields": {
+      "title": "Kindred",
+      "isbn": "9780807083697",
+      "author": 4,
+      "genre": "scifi",
+      "published_year": 1979,
+      "price": "14.00",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 10,
+    "fields": {
+      "title": "Parable of the Sower",
+      "isbn": "9781538732182",
+      "author": 4,
+      "genre": "scifi",
+      "published_year": 1993,
+      "price": "15.50",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 11,
+    "fields": {
+      "title": "One Hundred Years of Solitude",
+      "isbn": "9780060883287",
+      "author": 5,
+      "genre": "fiction",
+      "published_year": 1967,
+      "price": "17.00",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 12,
+    "fields": {
+      "title": "Love in the Time of Cholera",
+      "isbn": "9780307389732",
+      "author": 5,
+      "genre": "fiction",
+      "published_year": 1985,
+      "price": "16.00",
+      "in_stock": false
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 13,
+    "fields": {
+      "title": "White Teeth",
+      "isbn": "9780375703867",
+      "author": 6,
+      "genre": "fiction",
+      "published_year": 2000,
+      "price": "15.95",
+      "in_stock": true
+    }
+  },
+  {
+    "model": "library.book",
+    "pk": 14,
+    "fields": {
+      "title": "On Beauty",
+      "isbn": "9780143037743",
+      "author": 6,
+      "genre": "fiction",
+      "published_year": 2005,
+      "price": "16.50",
+      "in_stock": true
+    }
+  }
+]
