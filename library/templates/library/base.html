@@ -160,6 +160,14 @@
         .form-footer .btn-primary { margin-right: auto; }
 
 
+        .pill.owner { background:#e4eee2; color:#3d6339; }
+        .role-badge {
+            display:inline-block; font-size:10px; font-weight:700; letter-spacing:.05em;
+            text-transform:uppercase; padding:3px 7px; border-radius:5px; margin-left:6px;
+            background:var(--gold); color:#fff;
+        }
+        .role-badge.member { background:#8b9bb0; }
+
         /* ---- flash messages ---- */
         .messages { max-width:1120px; margin:20px auto -8px; padding:0 24px; display:flex; flex-direction:column; gap:10px; }
         .msg {
@@ -201,7 +209,7 @@
                 {# request.user is available in every template automatically #}
                 {% if user.is_authenticated %}
                 <div class="nav-auth">
-                    <a href="{% url 'profile' %}" class="nav-user">Hi, <b>{{ user.username }}</b></a>
+                    <a href="{% url 'profile' %}" class="nav-user">Hi, <b>{{ user.username }}</b>{% if is_librarian %}<span class="role-badge">Librarian</span>{% elif is_member %}<span class="role-badge member">Member</span>{% endif %}</a>
                     <form method="post" action="{% url 'logout' %}" style="display:inline;">
                         {% csrf_token %}
                         <button type="submit" class="linkout">Sign out</button>

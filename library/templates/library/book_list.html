@@ -1,17 +1,23 @@
 {% extends 'library/base.html' %}
+{% load library_extras %}
 {% block title %}Books · The Stacks{% endblock %}
 {% block nav_books %}active{% endblock %}
 {% block content %}
 <div class="head">
     <div>
-        <h1>Books</h1>
-        <p class="sub"><b>{{ books|length }}</b> book{{ books|length|pluralize }} in the collection</p>
+        <h1>{% if mine %}My books{% else %}Books{% endif %}</h1>
+        <p class="sub"><b>{{ books|length }}</b> book{{ books|length|pluralize }}{% if mine %} added by you{% else %} in the collection{% endif %}</p>
     </div>
     {% if user.is_authenticated %}
+    <div style="display:flex; gap:10px; align-items:center;">
+    <a href="{% if mine %}{% url 'book_list' %}{% else %}?mine=1{% endif %}" class="btn btn-ghost btn-sm">
+        {% if mine %}Show all{% else %}My books only{% endif %}
+    </a>
     <a href="{% url 'book_add' %}" class="btn btn-primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Add book
     </a>
+    </div>
     {% endif %}
 </div>
 
@@ -20,7 +26,7 @@
     <div class="table-scroll">
         <table>
             <thead>
-                <tr><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+                <tr><th>Title</th><th>Author</th><th>Genre</th><th>Year</th><th>Price</th><th>Added by</th><th>Actions</th></tr>
             </thead>
             <tbody>
                 {% for book in books %}
@@ -34,12 +40,14 @@
                     <td>{{ book.published_year }}</td>
                     <td>${{ book.price }}</td>
                     <td>
-                        {% if book.in_stock %}<span class="stock yes"><span class="d"></span>In stock</span>
-                        {% else %}<span class="stock no"><span class="d"></span>Out</span>{% endif %}
+                        {% if book.added_by %}
+                            {% if book.added_by == user %}<span class="pill owner">You</span>
+                            {% else %}<span class="pill">{{ book.added_by.username }}</span>{% endif %}
+                        {% else %}<span style="color:var(--muted);">—</span>{% endif %}
                     </td>
                     <td class="row-actions">
                         <a class="view" href="{% url 'book_detail' book.pk %}">View</a>
-                        {% if user.is_authenticated %}
+                        {% if book|editable_by:user %}
                         <a class="edit" href="{% url 'book_update' book.pk %}">Edit</a>
                         <form method="post" action="{% url 'book_delete' book.pk %}" style="display:inline;" onsubmit="return confirm('Delete “{{ book.title|escapejs }}”?');">
                             {% csrf_token %}

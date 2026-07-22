@@ -1,0 +1,18 @@
+{% extends 'library/base.html' %}
+{% block title %}Not allowed · The Stacks{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+{% block content %}
+<div class="card" style="padding:48px 32px; text-align:center; max-width:520px; margin:40px auto;">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width:44px;height:44px;color:var(--spine); margin-bottom:16px;">
+        <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+    </svg>
+    <h1 style="font-family:'Fraunces',serif; font-size:24px; font-weight:700; margin:0 0 10px;">You don't have access to this</h1>
+    <p style="color:var(--muted); font-size:14px; margin:0 0 24px; line-height:1.6;">
+        {% if exception %}{{ exception }}{% else %}This action needs different permissions than your account has.{% endif %}
+    </p>
+    <div style="display:flex; gap:10px; justify-content:center;">
+        <a href="{% url 'book_list' %}" class="btn btn-primary">Back to books</a>
+        <a href="{% url 'profile' %}" class="btn btn-ghost">Your profile</a>
+    </div>
+</div>
+{% endblock %}

@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, logout, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.contrib.auth.models import Group
 
 from .forms import SignUpForm, LoginForm, StyledPasswordChangeForm, ProfileForm
 
@@ -15,6 +16,12 @@ def signup_view(request):
         form = SignUpForm(request.POST)
         if form.is_valid():
             user = form.save()        # password gets hashed here
+
+            # Every new signup becomes a Member. Promoting someone to
+            # Librarian is a deliberate admin action (via /admin).
+            members, _ = Group.objects.get_or_create(name='Members')
+            user.groups.add(members)
+
             login(request, user)      # log them in immediately
             messages.success(request, f'Welcome, {user.username}. Your account is ready.')
             return redirect('home')

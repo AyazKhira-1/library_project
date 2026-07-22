@@ -1,4 +1,5 @@
 from django.db import models
+from django.conf import settings
 
 
 class Author(models.Model):
@@ -34,9 +35,6 @@ class Book(models.Model):
 
     title = models.CharField(max_length=200)
     isbn = models.CharField('ISBN', max_length=13, unique=True)
-    # The ForeignKey — this is the relationship.
-    # on_delete=CASCADE means: delete an author -> their books are deleted too.
-    # related_name='books' lets us do author.books.all() in templates/views.
     author = models.ForeignKey(
         Author,
         on_delete=models.CASCADE,
@@ -47,8 +45,36 @@ class Book(models.Model):
     price = models.DecimalField(max_digits=7, decimal_places=2)
     in_stock = models.BooleanField(default=True)
 
+    # --- OWNERSHIP ---
+    # Who added this book. Second FK on this model — this one points at User.
+    # settings.AUTH_USER_MODEL instead of importing User directly: if you ever
+    # swap in a custom user model, this keeps working.
+    # null=True because the 14 seeded books already exist with no owner.
+    # on_delete=SET_NULL so deleting a user doesn't delete their books —
+    # the books stay, they just become unowned.
+    added_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='books_added',
+    )
+
     class Meta:
         ordering = ['title']
 
     def __str__(self):
         return self.title
+
+    # ----- permission helpers (used by views AND templates) -----
+    def is_owned_by(self, user):
+        """True if this user added this book."""
+        return bool(user.is_authenticated and self.added_by_id == user.id)
+
+    def can_edit(self, user):
+        """Librarians edit anything; members edit only what they added."""
+        if not user.is_authenticated:
+            return False
+        if user.is_superuser or user.groups.filter(name='Librarians').exists():
+            return True
+        return self.is_owned_by(user)
