@@ -1,0 +1,7 @@
+{# Renders a single form field with label, help text, and errors. #}
+<div class="field{% if field.errors %} has-error{% endif %}{% if wide %} full{% endif %}">
+    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="req">*</span>{% endif %}</label>
+    {{ field }}
+    {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+    {% if field.errors %}<div class="errors">{{ field.errors }}</div>{% endif %}
+</div>

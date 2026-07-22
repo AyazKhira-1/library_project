@@ -159,6 +159,26 @@
         .form-footer { display: flex; gap: 12px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
         .form-footer .btn-primary { margin-right: auto; }
 
+
+        /* ---- flash messages ---- */
+        .messages { max-width:1120px; margin:20px auto -8px; padding:0 24px; display:flex; flex-direction:column; gap:10px; }
+        .msg {
+            padding:12px 16px; border-radius:10px; font-size:14px; font-weight:500;
+            border:1px solid; display:flex; align-items:center; gap:10px;
+        }
+        .msg.success { background:var(--green-soft); border-color:#c3dabf; color:#3d6339; }
+        .msg.error   { background:var(--spine-soft); border-color:#e7c3b9; color:var(--spine-dark); }
+        .msg.warning { background:#fdf3e0; border-color:#ecd9b0; color:#8a6a24; }
+        .msg.info    { background:#eaeef5; border-color:#c9d3e4; color:#40506e; }
+
+        /* ---- auth area in nav ---- */
+        .nav-auth { display:flex; align-items:center; gap:10px; margin-left:14px; padding-left:16px; border-left:1px solid var(--line); }
+        .nav-user { font-size:13px; color:var(--muted); font-weight:500; }
+        .nav-user b { color:var(--ink); font-weight:600; }
+        .btn-sm { padding:7px 13px; font-size:13px; border-radius:8px; }
+        .linkout { background:none; border:none; cursor:pointer; font-family:inherit; font-size:13px; font-weight:600; color:var(--muted); padding:7px 11px; border-radius:8px; transition:background .15s,color .15s; }
+        .linkout:hover { background:var(--spine-soft); color:var(--spine-dark); }
+
         @media (max-width: 620px) {
             .page { padding: 28px 16px 52px; }
             .head h1 { font-size: 26px; }
@@ -177,9 +197,33 @@
             <div class="nav-links">
                 <a href="{% url 'book_list' %}" class="{% block nav_books %}{% endblock %}">Books</a>
                 <a href="{% url 'author_list' %}" class="{% block nav_authors %}{% endblock %}">Authors</a>
+
+                {# request.user is available in every template automatically #}
+                {% if user.is_authenticated %}
+                <div class="nav-auth">
+                    <a href="{% url 'profile' %}" class="nav-user">Hi, <b>{{ user.username }}</b></a>
+                    <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="linkout">Sign out</button>
+                    </form>
+                </div>
+                {% else %}
+                <div class="nav-auth">
+                    <a href="{% url 'login' %}">Sign in</a>
+                    <a href="{% url 'signup' %}" class="btn btn-primary btn-sm">Sign up</a>
+                </div>
+                {% endif %}
             </div>
         </div>
     </nav>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="msg {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <main class="page {% block page_class %}{% endblock %}">
         {% block content %}{% endblock %}
     </main>

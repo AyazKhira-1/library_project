@@ -7,10 +7,12 @@
         <h1>Books</h1>
         <p class="sub"><b>{{ books|length }}</b> book{{ books|length|pluralize }} in the collection</p>
     </div>
+    {% if user.is_authenticated %}
     <a href="{% url 'book_add' %}" class="btn btn-primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         Add book
     </a>
+    {% endif %}
 </div>
 
 <div class="card">
@@ -37,11 +39,13 @@
                     </td>
                     <td class="row-actions">
                         <a class="view" href="{% url 'book_detail' book.pk %}">View</a>
+                        {% if user.is_authenticated %}
                         <a class="edit" href="{% url 'book_update' book.pk %}">Edit</a>
                         <form method="post" action="{% url 'book_delete' book.pk %}" style="display:inline;" onsubmit="return confirm('Delete “{{ book.title|escapejs }}”?');">
                             {% csrf_token %}
                             <button type="submit" class="del">Delete</button>
                         </form>
+                        {% endif %}
                     </td>
                 </tr>
                 {% endfor %}
@@ -52,7 +56,8 @@
     <div class="empty">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
         <p>No books yet. Add your first one to fill the shelves.</p>
-        <a href="{% url 'book_add' %}" class="btn btn-primary">Add book</a>
+        {% if user.is_authenticated %}<a href="{% url 'book_add' %}" class="btn btn-primary">Add book</a>
+        {% else %}<a href="{% url 'login' %}" class="btn btn-primary">Sign in to add books</a>{% endif %}
     </div>
     {% endif %}
 </div>

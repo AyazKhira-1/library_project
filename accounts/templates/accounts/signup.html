@@ -1,0 +1,39 @@
+{% extends 'library/base.html' %}
+{% block title %}Create account · The Stacks{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+{% block content %}
+<div style="max-width:520px; margin:20px auto 0;">
+    <div class="head" style="display:block; margin-bottom:20px;">
+        <h1>Create your account</h1>
+        <p class="sub">Sign up to manage the library catalog.</p>
+    </div>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="card" style="padding:30px;">
+            {% if form.non_field_errors %}
+            <div class="form-errors"><ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+            {% endif %}
+
+            <div class="grid2">
+                {% include 'accounts/_field.html' with field=form.username wide=True %}
+                {% include 'accounts/_field.html' with field=form.first_name %}
+                {% include 'accounts/_field.html' with field=form.last_name %}
+                {% include 'accounts/_field.html' with field=form.email wide=True %}
+                {% include 'accounts/_field.html' with field=form.password1 wide=True %}
+                {% include 'accounts/_field.html' with field=form.password2 wide=True %}
+            </div>
+
+            <div class="form-footer" style="margin-top:24px;">
+                <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; margin-right:0;">
+                    Create account
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <p style="text-align:center; margin-top:20px; font-size:14px; color:var(--muted);">
+        Already have an account? <a href="{% url 'login' %}" style="color:var(--spine-dark); font-weight:600;">Sign in</a>
+    </p>
+</div>
+{% endblock %}
