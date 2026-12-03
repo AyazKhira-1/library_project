@@ -13,7 +13,6 @@ Built as a learning project — every concept is commented in the source.
 ## Table of contents
 
 - [Features](#features)
-- [Screenshots](#screenshots)
 - [Tech stack](#tech-stack)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
@@ -53,16 +52,6 @@ Built as a learning project — every concept is commented in the source.
 - Server-rendered templates with a shared base layout
 - Responsive down to mobile; no JavaScript framework
 - Warm "reading room" palette with Fraunces + Inter typography
-
----
-
-## Screenshots
-
-> Add your own after running locally — drop images in `docs/` and link them here.
-
-| Book list | Book detail | Sign up |
-|---|---|---|
-| `docs/books.png` | `docs/detail.png` | `docs/signup.png` |
 
 ---
 
